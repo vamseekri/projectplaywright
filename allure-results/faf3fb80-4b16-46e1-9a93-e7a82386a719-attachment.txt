@@ -1,0 +1,31 @@
+📋 TEST: Complete e-commerce purchase flow
+
+✅ STEP 1: Login to the application
+   ✓ Successfully logged in
+
+✅ STEP 2: Browse and search for products
+   ✓ Available products: []
+   ✓ Total products count: 3
+
+✅ STEP 3: Add product to cart
+   ✓ Added "ADIDAS ORIGINAL" to cart
+
+✅ STEP 4: Navigate to shopping cart
+   ✓ Navigated to cart page
+
+✅ STEP 5: Verify product in cart
+   ✓ Product "ADIDAS ORIGINAL" visibility: true
+
+✅ STEP 6: Proceed to checkout
+   ✓ Navigated to checkout page
+
+✅ STEP 7: Select shipping country
+   ✓ Country "India" selected
+
+✅ STEP 8: Submit order
+   ✓ Order submitted successfully
+
+✅ STEP 9: Verify order confirmation
+   ✓ Order confirmation message: THANKYOU FOR THE ORDER.
+
+🎉 TEST COMPLETED SUCCESSFULLY
