@@ -24,6 +24,7 @@ class ProductsPage {
     for (let i = 0; i < productCount; ++i) {
       if ((await this.products.nth(i).locator("b").textContent()) === productName) {
         await this.products.nth(i).locator("text= Add To Cart").click();
+        await this.takeScreenshot(`product-${productName}-added-to-cart`);
         break;
       }
     }
@@ -31,6 +32,12 @@ class ProductsPage {
 
   async goToCart() {
     await this.cartLink.click();
+    await this.takeScreenshot("navigating-to-cart");
+  }
+
+  async takeScreenshot(name) {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    await this.page.screenshot({ path: `screenshots/products-${name}-${timestamp}.png` });
   }
 }
 

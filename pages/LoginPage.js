@@ -8,6 +8,7 @@ class LoginPage {
 
   async goto() {
     await this.page.goto("https://rahulshettyacademy.com/client");
+    await this.takeScreenshot("login-page-loaded");
   }
 
   async enterEmail(email) {
@@ -27,6 +28,12 @@ class LoginPage {
     await this.enterPassword(password);
     await this.clickLogin();
     await this.page.waitForLoadState("networkidle");
+    await this.takeScreenshot("login-successful");
+  }
+
+  async takeScreenshot(name) {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    await this.page.screenshot({ path: `screenshots/login-${name}-${timestamp}.png` });
   }
 }
 

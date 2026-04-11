@@ -9,6 +9,7 @@ class CheckoutPage {
 
   async enterCountry(countryPrefix) {
     await this.countryInput.type(countryPrefix, { delay: 100 });
+    await this.takeScreenshot("country-input-entered");
   }
 
   async waitForDropdown() {
@@ -21,6 +22,7 @@ class CheckoutPage {
       const text = await this.dropdown.locator("button").nth(i).textContent();
       if (text.trim() === countryName) {
         await this.dropdown.locator("button").nth(i).click();
+        await this.takeScreenshot(`country-${countryName}-selected`);
         break;
       }
     }
@@ -34,11 +36,18 @@ class CheckoutPage {
 
   async submitOrder() {
     await this.submitButton.click();
+    await this.page.waitForLoadState("networkidle");
+    await this.takeScreenshot("order-submitted");
   }
 
   async getOrderConfirmation() {
     const confirmation = await this.orderConfirmation.textContent();
     return confirmation.trim().toUpperCase();
+  }
+
+  async takeScreenshot(name) {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    await this.page.screenshot({ path: `screenshots/checkout-${name}-${timestamp}.png` });
   }
 }
 
