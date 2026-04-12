@@ -30,7 +30,7 @@ test("Complete e-commerce purchase flow", async ({ page }) => {
   await productsPage.waitForProductsToLoad();
   const titles = await productsPage.getProductTitles();
   console.log("   ✓ Available products:", titles);
-  
+
   const productCount = await productsPage.getProductCount();
   console.log("   ✓ Total products count:", productCount);
 
